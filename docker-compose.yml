@@ -1,0 +1,19 @@
+services:
+  nginx1:
+    image: nginx:latest
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    ports:
+      - "8081:80"
+  nginx2:
+    image: nginx:latest
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    ports:
+      - "8082:80"
+  apache:
+    image: httpd:latest
+    volumes:
+      - ./index.html:/usr/local/apache2/htdocs/index.html:ro
+    ports:
+      - "8083:80"
